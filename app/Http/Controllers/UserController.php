@@ -16,4 +16,18 @@ class UserController extends Controller
     {
         return response()->json(User::findOrFail($id));
     }
+
+    public function update(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+        $user->update(['name' => $request->name]);
+        return response()->json($user);
+    }
+
+    public function destroy($id)
+    {
+        User::findOrFail($id)->delete();
+        return response()->json(['message' => 'Deleted']);
+    }
 }
+
